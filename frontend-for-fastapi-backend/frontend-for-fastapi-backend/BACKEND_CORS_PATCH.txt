@@ -1,0 +1,19 @@
+Open backend-learning-fastapi/app/main.py
+
+1. Add this import near the top:
+
+from fastapi.middleware.cors import CORSMiddleware
+
+2. After app = FastAPI(...), add this:
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+3. Restart the backend.
+
+This allows the React frontend at port 3000 to call FastAPI at port 8000.

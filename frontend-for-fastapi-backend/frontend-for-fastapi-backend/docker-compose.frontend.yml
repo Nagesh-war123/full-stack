@@ -1,0 +1,10 @@
+services:
+  frontend:
+    build: .
+    container_name: learning_react_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_BASE_URL: http://127.0.0.1:8000
+    volumes:
+      - ./src:/code/src

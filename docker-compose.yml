@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: learning_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: backend_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: learning_fastapi
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/backend_db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app:/code/app
+
+volumes:
+  postgres_data:
